@@ -3,42 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A simple CGPA Calculator using basic HTML and JavaScript">
     <title>CGPA Calculator</title>
     <link rel="stylesheet" href="cgpa_calculator.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>CGPA Calculator</h1>
-        <p class="subtitle">Enter your marks &amp; get your grade instantly</p>
+    <!-- Animated Background -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="particles" id="particles"></div>
 
-        <label for="numSubjects">Number of Subjects</label>
-        <input type="number" id="numSubjects" placeholder="e.g. 5" min="1">
+    <!-- PAGE 1: Student Details -->
+    <div id="page1" class="page active">
+        <div class="card">
+            <div class="page-icon">🎓</div>
+            <h1>CGPA Calculator</h1>
+            <p class="subtitle">Enter your details to get started</p>
 
-        <button id="startBtn" onclick="calculateCGPA()">Start Entering Marks</button>
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="e.g. Keerthana">
 
-        <p id="message"></p>
+            <label for="studentClass">Class</label>
+            <input type="text" id="studentClass" placeholder="e.g. 12th">
 
-        <!-- Result Section -->
-        <div id="result-section">
+            <label for="studentSection">Section</label>
+            <input type="text" id="studentSection" placeholder="e.g. A">
+
+            <button class="btn btn-primary" onclick="goToSubjects()">Next →</button>
+            <p id="msg1" class="message"></p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Number of Subjects -->
+    <div id="page2" class="page">
+        <div class="card">
+            <div class="page-icon">📊</div>
+            <h1>Subjects</h1>
+            <p class="subtitle">How many subjects do you have?</p>
+
+            <label for="numSubjects">Number of Subjects</label>
+            <input type="number" id="numSubjects" placeholder="e.g. 5" min="1">
+
+            <button class="btn btn-primary" onclick="startMarks()">Start Entering Marks →</button>
+            <p id="msg2" class="message"></p>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Enter marks one by one -->
+    <div id="page3" class="page">
+        <div class="card">
+            <div class="progress-wrap">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p class="subject-counter" id="subjectCounter">Subject 1 of 5</p>
+            <p class="subject-title" id="subjectTitle">📝 Subject 1</p>
+            <label for="markInput">Enter Marks</label>
+            <p class="range-hint">📌 Marks must be between <strong>0</strong> and <strong>100</strong></p>
+            <input type="number" id="markInput" placeholder="Enter marks (0–100)" min="0" max="100">
+            <p id="msg3" class="message"></p>
+            <p class="enter-hint">Press <kbd>Enter ↵</kbd> to go to the next subject</p>
+        </div>
+    </div>
+
+    <!-- PAGE 4: Results -->
+    <div id="page4" class="page">
+        <div class="card">
+            <div class="page-icon">🏆</div>
+            <h1>Results</h1>
+            <p class="subtitle" id="resultSubtitle">Here's how you performed</p>
             <div class="divider"></div>
-            <p class="result-title">Your Results</p>
 
-            <div class="result-card">
-                <span class="result-label">Total Marks</span>
-                <span class="result-value" id="totalMarks">—</span>
+            <!-- Student Info -->
+            <div class="student-info">
+                <p id="displayName">—</p>
+                <p id="displayClassSection">—</p>
             </div>
 
-            <div class="result-card">
-                <span class="result-label">CGPA</span>
-                <span class="result-value" id="cgpaValue">—</span>
+            <div class="divider"></div>
+            <div class="results-container">
+                <p class="result-heading">Your Performance</p>
+                <div class="result-card">
+                    <span class="result-label">Total Marks</span>
+                    <span class="result-value" id="totalMarks">—</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">CGPA</span>
+                    <span class="result-value" id="cgpaValue">—</span>
+                </div>
+                <div class="result-card grade-card">
+                    <span class="result-label">Grade</span>
+                    <span class="result-value" id="gradeValue">—</span>
+                </div>
             </div>
-
-            <div class="result-card grade-card">
-                <span class="result-label">Grade</span>
-                <span class="result-value" id="gradeValue">—</span>
-            </div>
+            <button class="btn btn-outline" onclick="resetCalculator()">← Calculate Again</button>
         </div>
     </div>
 
